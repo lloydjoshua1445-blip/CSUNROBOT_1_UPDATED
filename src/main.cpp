@@ -7,13 +7,22 @@
 
 // Chassis constructor
 ez::Drive chassis(
-    // These are your drive motors, the first motor is used for sensing!
-    {11,-12,-13,-16},  // Left Chassis Ports (negative port will reverse it!)
-    {-17,-18,-19,20},  // Right Chassis Ports (negative port will reverse it!)
+  // PT &&: configure everything up to wheel RPM
 
-    0,      // IMU Port
+    // These are your drive motors, the first motor is used for sensing!
+    //{11,-12,-13,-16},  // Left Chassis Ports (negative port will reverse it!)
+    //{2, 3, 4, -5}, // left side chassis ports, 5 motor is meant to spin opposite
+    {-2, -3, -4, 5},
+    
+    //{-17,-18,-19,20},  // Right Chassis Ports (negative port will reverse it!)
+    // {-6,-7,-9, 11}, // from front to back. 9 spin forward, 11 spin back
+    {6, 7, 9, -11},
+
+    //radio is 17 
+    20,      // IMU Port
     4.125,   // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
-    160);  // Wheel RPM = cartridge * (motor gear / wheel gear)
+    160);
+    // 200);  // Wheel RPM = cartridge * (motor gear / wheel gear)
 
 // Uncomment the trackers you're using here!
 // - `8` and `9` are smart ports (making these negative will reverse the sensor)
@@ -58,7 +67,7 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      {"Drive\n\nDrive forward and come back", drive_example},
+      /*{"Drive\n\nDrive forward and come back", drive_example},
       {"Turn\n\nTurn 3 times.", turn_example},
       {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},
       {"Drive and Turn\n\nSlow down during drive", wait_until_change_speed},
@@ -71,7 +80,8 @@ void initialize() {
       {"Pure Pursuit Wait Until\n\nGo to (24, 24) but start running an intake once the robot passes (12, 24)", odom_pure_pursuit_wait_until_example},
       {"Boomerang\n\nGo to (0, 24, 45) then come back to (0, 0, 0)", odom_boomerang_example},
       {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
-      {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
+      {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},*/
+      {"Robot 1 Autonomous", robot1_auton},
   });
 
   // Initialize chassis and auton selector
@@ -254,16 +264,35 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
     // 11/16/2026 LIFT
-    if (master.get_digital(DIGITAL_R1)) {
-      lift.move(127);
+    // pt&: move the lift up
+    if (master.get_digital(DIGITAL_L1)) {
+      // lift.move(127);
+      lift.move(90);
     }
-    else if (master.get_digital(DIGITAL_L1)) {
-      lift.move(-127);
+    else if (master.get_digital(DIGITAL_L2)) {
+      lift.move(-90); // PT&: moves the lift down
     }
       else {
-      lift.move(0);
+      lift.move(5); // PT&: left to have it "float" just a little
     } 
+
+    // PT&: 11/21 adding in for the claw 
+    // pressing R1 button toggles the claw to the next position.
+    claw.button_toggle(master.get_digital(DIGITAL_R1));
   
+    // PT&: 11/21 for the toggle
+    //toggle.set(master.get_digital(DIGITAL_R2)); //specifically activates claw as long as 'R2' is held
+    // to run the toggle, as you hold down R2, it'll just spin the thing
+    // if (master.get_digital(DIGITAL_R2)) {
+    //   toggle.move(100);
+
+    // } else { 
+    //   toggle.move(0);
+    // }
+
+    // toggles the claw's posture, whether it stand up or not
+    wrist.button_toggle(master.get_digital(DIGITAL_R2));
+
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 }

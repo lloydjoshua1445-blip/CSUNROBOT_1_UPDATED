@@ -6,7 +6,7 @@
 /////
 
 // These are out of 127
-const int DRIVE_SPEED = 127;
+const int DRIVE_SPEED = 115;
 const int TURN_SPEED = 127;
 const int SWING_SPEED = 127;
 
@@ -386,3 +386,108 @@ void measure_offsets() {
   lift.move_absolute(0, 127); //goes down to starting position 
 
 }*/
+
+
+// pt&: the lift funciton
+// void auton_cascade() {
+//   lift.move(90);  // out of 127    
+//   //pros::delay(500);
+
+//   lift.move(5); // big Jess said don't leave it at purely 0
+// }
+
+// pt&: auton code
+void robot1_auton() {
+  // Note: each square is 24 x 24 inches
+  // begin by heading up to the central diamond
+
+  // // == Start of Test 1 == //
+
+  // // start by keeping the lift at a very slight height, to allow wrist move up properly
+  // lift.move(40);
+  // pros::delay(1500);
+
+
+  // // close the claw to grab the pin. 
+  // // claw starts at closed always, set(true) changes to the "other state"
+  // // so set(true) always makes the claw to be open, if already closed, tries to close again
+  // // claw.set(true);
+  // claw.set(false);
+  // pros::delay(1000);
+  // //chassis.pid_wait_quick_chain();
+
+  // // start by just putting the wrist up. false always means "wrist up"
+  // // if already up it's fine
+  // //wrist.set(true);
+  // wrist.set(false);
+  // pros::delay(1000);
+  // //chassis.pid_wait_quick_chain();
+
+
+  // // chassis.pid_drive_set(50_in, DRIVE_SPEED); //(distance, speed) goes forward
+  // // chassis.pid_wait  (); //waits for action
+
+
+
+  // // start by aligning with the first things
+  // chassis.pid_drive_set(14_in, DRIVE_SPEED);  
+  // chassis.pid_wait();
+
+  // // lift that john up
+  // //auton_cascade();
+  // // give it some time to do so
+  // lift.move(65);
+  // pros::delay(1500);
+
+
+  // // // drive backwards 25 inches to align with the red goal
+  // // chassis.pid_drive_set(-40_in, DRIVE_SPEED);
+  // // chassis.pid_wait();
+
+  // // // turn left by 90 degrees to align self with the same color goal
+  // // // remember, these directions are absolute to when it started
+  // // chassis.pid_turn_set(-90_deg,TURN_SPEED);
+  // // chassis.pid_wait();
+
+  // // // // hold the pin up as you approach the red box
+  // // // lift.move(90);
+  
+
+  // // // move up to the box on the left
+  // // chassis.pid_drive_set(21_in, DRIVE_SPEED);
+  // // chassis.pid_wait();
+
+  // // let the pin in
+  // lift.move(-50);
+  // pros::delay(1500); 
+  
+
+  // // open the claw
+  // // close the claw to grab the pin
+  // claw.set(false);
+  // //chassis.pid_wait_quick_chain();
+  // pros::delay(500);
+
+
+  // // back up to create some space
+  // chassis.pid_drive_set(-20_in, DRIVE_SPEED);
+  // chassis.pid_wait();
+
+  // // turn back to neutral
+  // chassis.pid_turn_set(0_deg,TURN_SPEED);
+  // chassis.pid_wait();
+
+
+  // // drive to the center to establish self for end of auton period
+  // chassis.pid_drive_set(30_in, DRIVE_SPEED);
+  // chassis.pid_wait();
+
+  // // PT&: end of auton 1
+
+
+  // just go up a little bit
+  chassis.pid_drive_set(29_in, DRIVE_SPEED);
+  chassis.pid_wait();
+
+
+}

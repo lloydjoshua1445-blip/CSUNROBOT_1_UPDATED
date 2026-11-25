@@ -1,4 +1,4 @@
-#pragma once
+ #pragma once
 
 void default_constants();
 
@@ -20,3 +20,8 @@ void measure_offsets();
 //test robots
 
 /*void test_1();*/
+// our robot auton decalred below:
+void robot1_auton();
+
+// automatic function for the cascade in auton mode
+void auton_cascade();
