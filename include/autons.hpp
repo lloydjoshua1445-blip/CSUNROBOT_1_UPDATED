@@ -19,4 +19,4 @@ void measure_offsets();
 
 //test robots
 
-/*void test_1();*/
+void test_1();

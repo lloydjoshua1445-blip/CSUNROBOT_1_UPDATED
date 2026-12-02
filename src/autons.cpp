@@ -377,7 +377,7 @@ void measure_offsets() {
 // Make your own autonomous functions here!
 // . . .
 
-/*void test_1() {
+void test_1() {
   chassis.pid_drive_set(10_in, DRIVE_SPEED); //(distance, speed) goes forward
   chassis.pid_wait(); //waits for action
   lift.move_absolute(100, 127); //(position, speed) goes up
@@ -385,4 +385,4 @@ void measure_offsets() {
   chassis.pid_wait();
   lift.move_absolute(0, 127); //goes down to starting position 
 
-}*/
+}

@@ -7,7 +7,7 @@ extern Drive chassis;
 
 // Your motors, sensors, etc. should go here.  Below are examples
 
-inline pros::MotorGroup lift({-2,3,4,5});
+inline pros::MotorGroup lift({16,17,-12,13});
 
 //inline pros::MotorGroup intake({-7,8});
 // inline pros::adi::DigitalIn limit_switch('A');

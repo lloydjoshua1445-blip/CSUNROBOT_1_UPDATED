@@ -8,8 +8,8 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {11,-12,-13,-16},  // Left Chassis Ports (negative port will reverse it!)
-    {-17,-18,-19,20},  // Right Chassis Ports (negative port will reverse it!)
+    {11,7,6,19},  // Left Chassis Ports (negative port will reverse it!)
+    {-5,-4,-18,-3},  // Right Chassis Ports (negative port will reverse it!)
 
     0,      // IMU Port
     4.125,   // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
