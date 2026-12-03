@@ -32,7 +32,7 @@ ez::Drive chassis(
 void initialize() {
   // Print our branding over your terminal :D
   ez::ez_template_print();
-
+  lift.tare_position(); //lift 12/3/2026
   pros::delay(500);  // Stop the user from doing anything while legacy ports configure
 
   // Look at your horizontal tracking wheel and decide if it's in front of the midline of your robot or behind it
@@ -255,18 +255,16 @@ void opcontrol() {
 
     // 11/16/2026 LIFT CONTROL
     while (true) {
-    if (master.get_digital(DIGITAL_L1)) {
-      liftPID.target_set(500);
-    }
-    else if (master.get_digital(DIGITAL_L2)) {
-      liftPID.target_set(0);
-    }
-    set_lift(liftPID.compute(lift.get_position()));
+      if (master.get_digital(DIGITAL_L1)) {
+        liftPID.target_set(500);
+      }
+      else if (master.get_digital(DIGITAL_L2)) {
+        liftPID.target_set(0);
+      }
+      set_lift(liftPID.compute(lift.get_position()));
 
-    pros::delay(ez::util::DELAY_TIME);
-  }
+      pros::delay(ez::util::DELAY_TIME);
+    }
       lift.move(liftPID.compute(lift.get_position())); // 12/3/2026: Apply PID control to lift based on current position
-  
-    pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
 }
   

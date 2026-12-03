@@ -389,8 +389,10 @@ void test_1() {
   chassis.pid_turn_set({24_in, -24_in}, fwd, TURN_SPEED); // Turn to the specified angles in forward direction
 
   //lift test
-  liftPID.move(127); // Move the lift to the target position
-  liftPID.wait(); // Wait for the lift to reach the target position
+  liftPID.target_set(127); // Move the lift to the target position
+  while (fabs(liftPID.compute(lift.get_position())) > 1) {
+    pros::delay(ez::util::DELAY_TIME);
+  }
 
 
   pros::lcd::print(1, "Auton finished");
