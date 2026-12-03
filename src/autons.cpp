@@ -21,7 +21,7 @@ void default_constants() {
   chassis.pid_swing_constants_set(6.0, 0.0, 65.0);           // Swing constants
   chassis.pid_odom_angular_constants_set(6.5, 0.0, 52.5);    // Angular control for odom motions
   chassis.pid_odom_boomerang_constants_set(5.8, 0.0, 32.5);  // Angular control for boomerang motions
-
+  //inline pros::MotorGroup lift({-15,16,-12,13});
   // Exit conditions
   chassis.pid_turn_exit_condition_set(90_ms, 3_deg, 250_ms, 7_deg, 500_ms, 500_ms);
   chassis.pid_swing_exit_condition_set(90_ms, 3_deg, 250_ms, 7_deg, 500_ms, 500_ms);
@@ -378,11 +378,23 @@ void measure_offsets() {
 // . . .
 
 void test_1() {
+  pros::lcd::print(1, "Driving forward");
+  pros::lcd::print(2, "Starting test_1 auton");
   chassis.pid_drive_set(10_in, DRIVE_SPEED); //(distance, speed) goes forward
   chassis.pid_wait(); //waits for action
-  lift.move_absolute(100, 127); //(position, speed) goes up
-  chassis.pid_drive_set(-10_in, DRIVE_SPEED); //goes back to starting position
-  chassis.pid_wait();
-  lift.move_absolute(0, 127); //goes down to starting position 
-
+  chassis.pid_turn_set(45,127); //turns to 45 degrees at speed 127
+  chassis.pid_wait(); //waits for the turn to complete
+  chassis.pid_turn_set(0,127); //turns to the left 45 degrees at speed 127
+  chassis.pid_wait(); //waits for the second turn to complete
+  chassis.pid_turn_set(-45,127); //turns to the left 45 degrees at speed 127
+  chassis.pid_wait(); //waits for the second turn to complete
+  chassis.pid_turn_set(-45,127); //turns to the left 45 degrees at speed 127
+  chassis.pid_wait(); //waits for the second turn to complete
+  chassis.pid_turn_set(0,127); //turns to the left 45 degrees at speed 127
+  chassis.pid_wait(); //waits for the second turn to complete
+  chassis.pid_drive_set(-10_in, DRIVE_SPEED); //(distance, speed) goes backward
+  chassis.pid_wait(); //waits for the backward drive to complete
+  chassis.pid_wait(); //waits for the lift to complete
+  chassis.pid_wait(); //waits for the lift to complete
+  pros::lcd::print(1, "Auton finished");
 }

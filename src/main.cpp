@@ -8,10 +8,10 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {11,7,6,19},  // Left Chassis Ports (negative port will reverse it!)
-    {-5,-4,-18,-3},  // Right Chassis Ports (negative port will reverse it!)
+    {5,-4,-18,-3},  // Left Chassis Ports (negative port will reverse it!)
+    {-11,7,6,19},  // Right Chassis Ports (negative port will reverse it!)
 
-    0,      // IMU Port
+    20,      // IMU Port
     4.125,   // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     160);  // Wheel RPM = cartridge * (motor gear / wheel gear)
 
@@ -72,7 +72,8 @@ void initialize() {
       {"Boomerang\n\nGo to (0, 24, 45) then come back to (0, 0, 0)", odom_boomerang_example},
       {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
       {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
-  });
+      {"Test 1\n\nThis is a test auton that drives forward, turns, and lifts the arm", test_1}
+    });
 
   // Initialize chassis and auton selector
   chassis.initialize();
@@ -132,7 +133,6 @@ void autonomous() {
   You can do cool curved motions, but you have to give your robot the best chance
   to be consistent
   */
-
   ez::as::auton_selector.selected_auton_call();  // Calls selected auton from autonomous selector
 }
 
