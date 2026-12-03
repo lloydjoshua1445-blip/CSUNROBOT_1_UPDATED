@@ -382,19 +382,5 @@ void test_1() {
   pros::lcd::print(2, "Starting test_1 auton");
   chassis.pid_drive_set(10_in, DRIVE_SPEED); //(distance, speed) goes forward
   chassis.pid_wait(); //waits for action
-  chassis.pid_turn_set(45,127); //turns to 45 degrees at speed 127
-  chassis.pid_wait(); //waits for the turn to complete
-  chassis.pid_turn_set(0,127); //turns to the left 45 degrees at speed 127
-  chassis.pid_wait(); //waits for the second turn to complete
-  chassis.pid_turn_set(-45,127); //turns to the left 45 degrees at speed 127
-  chassis.pid_wait(); //waits for the second turn to complete
-  chassis.pid_turn_set(-45,127); //turns to the left 45 degrees at speed 127
-  chassis.pid_wait(); //waits for the second turn to complete
-  chassis.pid_turn_set(0,127); //turns to the left 45 degrees at speed 127
-  chassis.pid_wait(); //waits for the second turn to complete
-  chassis.pid_drive_set(-10_in, DRIVE_SPEED); //(distance, speed) goes backward
-  chassis.pid_wait(); //waits for the backward drive to complete
-  chassis.pid_wait(); //waits for the lift to complete
-  chassis.pid_wait(); //waits for the lift to complete
   pros::lcd::print(1, "Auton finished");
 }
