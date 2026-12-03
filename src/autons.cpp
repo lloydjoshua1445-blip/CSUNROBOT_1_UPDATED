@@ -393,6 +393,10 @@ void test_1() {
   while (fabs(liftPID.compute(lift.get_position())) > 1) {
     pros::delay(ez::util::DELAY_TIME);
   }
+  liftPID.target_set(0); // Move the lift back to the target position
+  while (fabs(liftPID.compute(lift.get_position())) > 1) {
+    pros::delay(ez::util::DELAY_TIME);
+  }
 
 
   pros::lcd::print(1, "Auton finished");
