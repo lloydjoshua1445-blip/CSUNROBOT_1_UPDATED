@@ -380,7 +380,18 @@ void measure_offsets() {
 void test_1() {
   pros::lcd::print(1, "Driving forward");
   pros::lcd::print(2, "Starting test_1 auton");
-  chassis.pid_drive_set(10_in, DRIVE_SPEED); //(distance, speed) goes forward
-  chassis.pid_wait(); //waits for action
+  chassis.pid_drive_set(12_in, DRIVE_SPEED); //(distance, speed) goes forward
+  chassis.pid_wait();
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+  chassis.pid_swing_set(ez::LEFT_SWING,45_deg, 90);
+  chassis.pid_swing_set(ez::RIGHT_SWING, 45_deg, 90); // Set the swing to the target position
+  chassis.pid_turn_set({24_in, -24_in}, fwd, TURN_SPEED); // Turn to the specified angles in forward direction
+
+  //lift test
+  liftPID.move(127); // Move the lift to the target position
+  liftPID.wait(); // Wait for the lift to reach the target position
+
+
   pros::lcd::print(1, "Auton finished");
 }

@@ -253,17 +253,20 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
-    // 11/16/2026 LIFT
-    if (master.get_digital(DIGITAL_R1)) {
-      lift.move(127);
+    // 11/16/2026 LIFT CONTROL
+    while (true) {
+    if (master.get_digital(DIGITAL_L1)) {
+      liftPID.target_set(500);
     }
-    else if (master.get_digital(DIGITAL_L1)) {
-      lift.move(-127);
+    else if (master.get_digital(DIGITAL_L2)) {
+      liftPID.target_set(0);
     }
-      else {
-      lift.move(0);
-    } 
+    set_lift(liftPID.compute(lift.get_position()));
+
+    pros::delay(ez::util::DELAY_TIME);
+  }
+      lift.move(liftPID.compute(lift.get_position())); // 12/3/2026: Apply PID control to lift based on current position
   
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
-  }
 }
+  
