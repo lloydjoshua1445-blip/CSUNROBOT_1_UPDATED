@@ -252,6 +252,8 @@ void opcontrol() {
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
+  }
+
 
     // 11/16/2026 LIFT CONTROL
     while (true) {
@@ -265,6 +267,6 @@ void opcontrol() {
 
       pros::delay(ez::util::DELAY_TIME);
     }
-      lift.move(liftPID.compute(lift.get_position())); // 12/3/2026: Apply PID control to lift based on current position
+     lift.move(liftPID.compute(lift.get_position())); // 12/3/2026: Apply PID control to lift based on current position
 }
   
