@@ -252,21 +252,23 @@ void opcontrol() {
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
-  }
-
 
     // 11/16/2026 LIFT CONTROL
-    while (true) {
-      if (master.get_digital(DIGITAL_L1)) {
-        liftPID.target_set(500);
-      }
-      else if (master.get_digital(DIGITAL_L2)) {
-        liftPID.target_set(0);
-      }
-      set_lift(liftPID.compute(lift.get_position()));
+    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
-      pros::delay(ez::util::DELAY_TIME);
-    }
-     lift.move(liftPID.compute(lift.get_position())); // 12/3/2026: Apply PID control to lift based on current position
+if (master.get_digital(DIGITAL_L1) && !liftTop.get_value()) {
+  lift.move(127);      // Full power up until top switch is pressed
+} else if (master.get_digital(DIGITAL_L2)) {
+  lift.move(-127);     // Allow lowering
+} else {
+  lift.brake();
 }
+
+pros::delay(ez::util::DELAY_TIME);
+
+pros::delay(ez::util::DELAY_TIME);
+  }
+}
+
+
   
