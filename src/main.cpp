@@ -58,7 +58,7 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      {"Drive\n\nDrive forward and come back", drive_example},
+     /*{"Drive\n\nDrive forward and come back", drive_example},
       {"Turn\n\nTurn 3 times.", turn_example},
       {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},
       {"Drive and Turn\n\nSlow down during drive", wait_until_change_speed},
@@ -71,7 +71,7 @@ void initialize() {
       {"Pure Pursuit Wait Until\n\nGo to (24, 24) but start running an intake once the robot passes (12, 24)", odom_pure_pursuit_wait_until_example},
       {"Boomerang\n\nGo to (0, 24, 45) then come back to (0, 0, 0)", odom_boomerang_example},
       {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
-      {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
+      {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},*/
       {"Test 1\n\nThis is a test auton that drives forward, turns, and lifts the arm", test_1}
     });
 
@@ -226,17 +226,28 @@ void ez_template_extras() {
   }
 }
   
-// Created to make a lift function 12/7/2026
+//created to make a lift function 12/7/2026
 void liftFunction() {
-  if (master.get_digital(DIGITAL_L1) && !liftTop.get_value()) {
-    lift.move(127);  // Move up until the top limit switch is pressed
-  } else if (master.get_digital(DIGITAL_L2)) {
-    lift.move(-127);  // Move down
+  const double TOP_LIMIT = 1000;  // Replace with measured safe limit
+  double position = lift.get_position();
+
+  if (master.get_digital(DIGITAL_L1) && position < TOP_LIMIT) {
+    if (position < TOP_LIMIT * 0.75) {
+      lift.move(127);  // Full power up
+    } else {
+      lift.move(40);   // Slow near the top
+    }
+
+  } else if (master.get_digital(DIGITAL_L2) && position > 0) {
+    if (position > TOP_LIMIT * 0.25) {
+      lift.move(-127);  // Full power down
+    } else {
+      lift.move(-40);   // Slow near the bottom
+    }
+
   } else {
     lift.brake();
   }
-
-  pros::delay(ez::util::DELAY_TIME);
 }
 
 /**
