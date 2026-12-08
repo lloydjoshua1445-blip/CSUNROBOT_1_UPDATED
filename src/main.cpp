@@ -225,6 +225,19 @@ void ez_template_extras() {
       chassis.pid_tuner_disable();
   }
 }
+  
+// Created to make a lift function 12/7/2026
+void liftFunction() {
+  if (master.get_digital(DIGITAL_L1) && !liftTop.get_value()) {
+    lift.move(127);  // Move up until the top limit switch is pressed
+  } else if (master.get_digital(DIGITAL_L2)) {
+    lift.move(-127);  // Move down
+  } else {
+    lift.brake();
+  }
+
+  pros::delay(ez::util::DELAY_TIME);
+}
 
 /**
  * Runs the operator control code. This function will be started in its own task
@@ -253,22 +266,10 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
-    // 11/16/2026 LIFT CONTROL
+    //12/7/2026
     lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    liftFunction(); //calls the operation of liftFunction(); Customize the lift function for the lift. up there ^
 
-if (master.get_digital(DIGITAL_L1) && !liftTop.get_value()) {
-  lift.move(127);      // Full power up until top switch is pressed
-} else if (master.get_digital(DIGITAL_L2)) {
-  lift.move(-127);     // Allow lowering
-} else {
-  lift.brake();
-}
-
-pros::delay(ez::util::DELAY_TIME);
-
-pros::delay(ez::util::DELAY_TIME);
   }
 }
 
-
-  
