@@ -245,7 +245,6 @@ void liftFunction() {
     if (position <= TOP_LIMIT) {
       lift.move(127); 
       if (position == TOP_LIMIT) {
-         lift.brake(); // Stop the lift
          lift.move(0);  // Stop the lift
       } // Full power up
     }
@@ -253,15 +252,12 @@ void liftFunction() {
   else if (master.get_digital(DIGITAL_L2) && position > 0) {
     if (position > 0) {
       lift.move(-127);  
-      if (position == 0)// Full power down
-      {
-       lift.brake();  // Stop the lift
-       lift.move(0);  // Stop the lift
+      if (position == 0) {
+         lift.move(0);  // Stop the lift  
     } 
   }
 }
     else {
-      lift.brake();
       lift.move(0);  // Stop the lift
     }
   }

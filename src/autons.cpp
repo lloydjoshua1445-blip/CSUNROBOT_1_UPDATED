@@ -385,20 +385,29 @@ void test_1() {
   chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
   chassis.pid_swing_set(ez::LEFT_SWING,45_deg, 90);
+  chassis.pid_wait();
   chassis.pid_swing_set(ez::RIGHT_SWING, 45_deg, 90); // Set the swing to the target position
   chassis.pid_turn_set({24_in, -24_in}, fwd, TURN_SPEED); // Turn to the specified angles in forward direction
-
+  chassis.pid_wait();
   //lift test
- /* liftPID.target_set(127); // Move the lift to the target position
-  while (fabs(liftPID.compute(lift.get_position())) > 1) {
-    pros::delay(ez::util::DELAY_TIME);
+  lift.move(127); // Move the lift up at full speed
+  lift.get_target_position(3000);
+  pros::delay(2000); // Wait for 1 second
+  lift.move(0); // Stop the lift
+  pros::delay(2000); // Wait for 1 second
+  lift.move(-127); // Move the lift down at full speed
+  pros::delay(2000); // Wait for 1 second
+  lift.move(0); // Stop the lift
+  pros::delay(2000); // Wait for 1 second
+  lift.move(127); // Move the lift up at full speed
+  pros::delay(2000); // Wait for 1 second
+  lift.move(0); // Stop the lift
+  pros::delay(2000); // Wait for 1 second
+  lift.move(-127); // Move the lift down at full speed
+  pros::delay(2000); // Wait for 1 second
+  lift.move(0); // Stop the lift
+  pros::delay(3000); // Wait for 1 second
+  lift.move(-127); // Move the lift up at full speed
+  lift.move(0); // Stop the lift
+  pros::delay(ez::util::DELAY_TIME);
   }
-  liftPID.target_set(0); // Move the lift back to the target position
-  while (fabs(liftPID.compute(lift.get_position())) > 1) {
-    pros::delay(ez::util::DELAY_TIME);
-  }
-
-
-  pros::lcd::print(1, "Auton finished");
-  */
-}
