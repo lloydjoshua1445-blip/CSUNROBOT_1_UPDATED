@@ -14,7 +14,6 @@ inline void set_lift(int input) {
 }
 
 inline ez::PID liftPID({0.45, 0, 0, 0, "lift"});
-inline pros::adi::DigitalIn liftTop('A');
 
 //inline pros::MotorGroup intake({-7,8});
 // inline pros::adi::DigitalIn limit_switch('A');

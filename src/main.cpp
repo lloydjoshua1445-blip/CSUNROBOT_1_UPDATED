@@ -228,28 +228,33 @@ void ez_template_extras() {
   
 //created to make a lift function 12/7/2026
 void liftFunction() {
-  const double TOP_LIMIT = 1000;  // Replace with measured safe limit
+  const double TOP_LIMIT = 2000;  // Replace with measured safe limit
   double position = lift.get_position();
 
   if (master.get_digital(DIGITAL_L1) && position < TOP_LIMIT) {
-    if (position < TOP_LIMIT * 0.75) {
-      lift.move(127);  // Full power up
-    } else {
-      lift.move(40);   // Slow near the top
+    if (position <= TOP_LIMIT) {
+      lift.move(127); 
+      if (position == TOP_LIMIT) {
+         lift.brake();
+         lift.move(-1);  // Stop the lift
+      } // Full power up
     }
-
-  } else if (master.get_digital(DIGITAL_L2) && position > 0) {
-    if (position > TOP_LIMIT * 0.25) {
-      lift.move(-127);  // Full power down
-    } else {
-      lift.move(-40);   // Slow near the bottom
-    }
-
-  } else {
-    lift.brake();
+  } 
+  else if (master.get_digital(DIGITAL_L2) && position > 0) {
+    if (position > 0) {
+      lift.move(-127);  
+      if (position == 0)// Full power down
+      {
+        lift.brake();
+        lift.move(1);  // Stop the lift
+      }
+    } 
   }
-}
-
+    else {
+      lift.brake();
+      lift.move(0);  // Stop the lift
+    }
+  }
 /**
  * Runs the operator control code. This function will be started in its own task
  * with the default priority and stack size whenever the robot is enabled via
