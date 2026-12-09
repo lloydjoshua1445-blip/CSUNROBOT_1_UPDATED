@@ -13,7 +13,7 @@ ez::Drive chassis(
 
     20,      // IMU Port
     4.125,   // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
-    160);  // Wheel RPM = cartridge * (motor gear / wheel gear)
+    420);  // Wheel RPM = cartridge * (motor gear / wheel gear)
 
 // Uncomment the trackers you're using here!
 // - `8` and `9` are smart ports (making these negative will reverse the sensor)
@@ -225,18 +225,28 @@ void ez_template_extras() {
       chassis.pid_tuner_disable();
   }
 }
-  
+//created to recalibrate the lift
+void test_lift() {
+  if (master.get_digital(DIGITAL_L1)) {
+    lift.move(127);  // Full power up
+  } else if (master.get_digital(DIGITAL_L2)) {
+    lift.move(-127);  // Full power down
+  } else {
+    lift.brake();
+    lift.move(0);  // Stop the lift
+  }
+}
 //created to make a lift function 12/7/2026
 void liftFunction() {
-  const double TOP_LIMIT = 2000;  // Replace with measured safe limit
+  const double TOP_LIMIT = 2400;  // Replace with measured safe limit
   double position = lift.get_position();
 
   if (master.get_digital(DIGITAL_L1) && position < TOP_LIMIT) {
     if (position <= TOP_LIMIT) {
       lift.move(127); 
       if (position == TOP_LIMIT) {
-         lift.brake();
-         lift.move(-1);  // Stop the lift
+         lift.brake(); // Stop the lift
+         lift.move(0);  // Stop the lift
       } // Full power up
     }
   } 
@@ -245,11 +255,11 @@ void liftFunction() {
       lift.move(-127);  
       if (position == 0)// Full power down
       {
-        lift.brake();
-        lift.move(1);  // Stop the lift
-      }
+       lift.brake();  // Stop the lift
+       lift.move(0);  // Stop the lift
     } 
   }
+}
     else {
       lift.brake();
       lift.move(0);  // Stop the lift
@@ -285,7 +295,7 @@ void opcontrol() {
     //12/7/2026
     lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     liftFunction(); //calls the operation of liftFunction(); Customize the lift function for the lift. up there ^
-
+    //test_lift(); //calls the operation of test_lift(); Customize the lift function for the lift. up there ^
   }
 }
 
